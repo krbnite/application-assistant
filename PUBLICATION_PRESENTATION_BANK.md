@@ -28,7 +28,7 @@ Do not treat this file as a mandate to include everything. For ordinary three-pa
 
 | Year | Work | Resume use |
 |---:|---|---|
-| 2016 | Urban, Kevin. "The hydromagnetic structure of the polar cap and its interaction with the solar wind." PhD Dissertation, NJIT / Rutgers University. | Usually omit; useful for academic CV, geophysics, or physical-systems research roles. |
+| 2016 | Urban, Kevin. "The hydromagnetic structure of the polar cap and its interaction with the solar wind." PhD Dissertation, NJIT / Rutgers University. | Usually omit; useful for geophysics, physical-systems research, forward forecasting of polar-cap magnetic activity from upstream solar-wind observations, and inverse nowcasting of near-Earth solar-wind conditions. |
 | 2010 | Urban, Kevin. "Synoptic Variability of a CIR-driven Open-Closed Boundary During Solar Minimum." Master's Thesis, NJIT / Rutgers University. | Usually omit. |
 
 ## Unpublished / Working Papers

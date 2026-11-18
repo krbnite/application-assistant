@@ -137,7 +137,7 @@ MachineSaidGo is Kevin's LLC / exploratory side-project umbrella. Do not place i
 | CSTR-04 | Multi-instrument space weather reconstruction | 0 | 2 | 3 | 0 | 1 | Lead for sensor networks, multi-instrument integration, reconstruction, visualization, or space/weather roles; fusion-adjacent evidence, not by itself proof of a joint sensor-estimation algorithm. |
 | CSTR-05 | Scientific collaboration | 0 | 1 | 2 | 0 | 0 | Use for research teams, NASA/mission credibility, talks, and scientific collaboration. |
 | CSTR-06 | Computational mathematics, granular fluids, and nonlinear dynamics | 0 | 0 | 3 | 0 | 2 | Use for mathematical modeling, simulation, dynamics, and physical AI; usually compress. |
-| CSTR-07 | Solar-wind forecasting and inverse nowcasting | 0 | 1 | 3 | 1 | 2 | Use for forecasting, inverse problems, remote sensing, physical systems, and sensor-network inference. |
+| CSTR-07 | Polar-cap forecasting and solar-wind nowcasting | 0 | 1 | 3 | 1 | 2 | Use for physical time-series forecasting, inverse nowcasting, remote sensing, and distributed sensor inference; distinguish the forward and inverse prediction targets. |
 
 ## Internships
 
@@ -163,10 +163,11 @@ These are optional keyword and storyline signals. Use `training_ids` only when a
 
 | ID | Training | HWD | SAR | BSP | IOT | CLP | Use / cut guidance |
 |---|---|---:|---:|---:|---:|---:|---|
-| TRAIN-01 | Deep Learning Nanodegree | 1 | 1 | 0 | 0 | 0 | Use sparingly for deep-learning timeline, credibility, and gatekeeper-heavy roles where formal DL training helps support older project evidence. |
+| TRAIN-01 | Deep Learning Nanodegree | 1 | 1 | 0 | 0 | 0 | Use sparingly for deep-learning timeline, credibility, and gatekeeper-heavy roles where formal DL training helps support older project evidence. Use the rl-coursework variant when foundational RL familiarity is relevant; do not imply professional RL specialization. |
 | TRAIN-02 | Intel IoT Edge AI Scholarship | 1 | 2 | 0 | 1 | 1 | Use for edge AI, IoT, sensor-device, embedded, and on-device inference roles; usually omit from pure research resumes. |
 | TRAIN-03 | Building with the Claude API | 1 | 1 | 0 | 1 | 0 | Use for GenAI, agentic workflow, LLM API, AI-product, or application-form screenings when lightweight formal evidence helps; do not overstate as deep LLM research experience. |
 | TRAIN-04 | Tableau 9 Essential Training | 0 | 0 | 0 | 1 | 0 | Generally omit; use only when dashboarding, BI, or Tableau is explicitly requested and page budget is loose. |
+| TRAIN-05 | RAG guided exercises | 0 | 0 | 0 | 0 | 0 | Usually omit; introductory guided coding only. Use when foundational RAG familiarity is explicitly relevant. |
 
 ## Publications
 
@@ -227,19 +228,25 @@ Repeatedly redesigned evaluation methods to reflect real deployment conditions, 
 
 #### Resume text
 
-Designed and implemented streaming fall-risk estimators for SmartMat+, a battery-powered patient-facing edge device enabling near-real-time risk updates after a 17-second pressure-sensor session. Prototyped Bayesian and weighted-window approaches in Python, selected the strongest estimator, translated it to C, validated numerical equivalence, and supported firmware integration for prospective testing.
+Researched, designed, and compared Kalman filters, Bayesian estimators, and weighted-window approaches for center-of-pressure-derived stability monitoring on SmartMat+, a battery-powered patient-facing edge device enabling near-real-time risk updates after a 17-second thermal-imaging and stability-sensing session. Selected the strongest estimator, translated it from Python to C, integrated it into existing firmware for prospective testing, and verified numerical agreement after translation and integration.
 
 #### Variant: sensor-fusion
 
-Implemented multisensor pressure processing for SmartMat+, combining measurements from four corner sensors into center-of-pressure trajectories and deriving scalar sway speed from sampling-rate-scaled first differences of the x/y coordinates; designed streaming fall-risk estimators, prototyped candidates in Python, translated the selected estimator to C, validated numerical equivalence, and supported firmware integration for prospective testing.
+Implemented multisensor pressure processing for SmartMat+, combining measurements from four corner sensors into center-of-pressure trajectories and deriving scalar sway speed from sampling-rate-scaled first differences. Researched and compared Kalman filters, Bayesian estimators, and weighted-window approaches; selected the strongest estimator, translated it from Python to C, integrated it into existing firmware for prospective testing, and verified numerical agreement after translation and integration.
 
 #### Evidence
 
 Kevin, October 23, 2026: personally implemented the four-sensor combination using force-weighted sensor positions to calculate center of pressure (center of force), then computed x/y velocities by first differencing with the sampling rate and combined them into scalar sway speed. This processing was part of the fall-risk assessment work, not merely a precomputed input supplied by someone else.
 
+Kevin, November 18, 2026: originated the estimator investigation from a hypothesis that adaptive filtering could substantially outperform the existing placeholder approach. Personally researched, designed, and compared Kalman filters, Bayesian estimators, and weighted-window approaches. Personally translated the selected estimator to C and integrated it into pre-existing firmware with limited assistance from firmware engineers. Checked numerical agreement after Python-to-C translation and again after firmware integration. The 17-second device session included thermal imaging and stability sensing.
+
+
 #### Boundaries
 
 This establishes same-modality multisensor physical estimation and signal processing. Center of pressure is not a direct measurement of body center of mass. Do not infer orientation estimation, cross-modal fusion, Kalman-based fusion, or that every upstream processing step was translated to embedded C; confirmed C translation applies to the selected streaming estimator.
+
+Kalman filters were among the approaches investigated; do not infer that the selected firmware implementation was a Kalman filter. The thermal-imaging and pressure-sensing functions shared a device session; do not imply that thermal measurements were inputs to the stability estimator. Numerical agreement establishes implementation consistency, not clinical predictive validity.
+
 
 #### Selection
 
@@ -247,7 +254,17 @@ Use the sensor-fusion variant when multisensor estimation or sensor-to-feature i
 
 ### POD-02: Robust estimator validation
 
-Benchmarked candidates on synthetic, staged, and prospective datasets, progressing from 5-participant internal testing to a 10-recruit characterization study and a 3-month, 30-patient pilot while stress-testing drift, regime shifts, outliers, irregular sampling, cold-start behavior, and long-horizon error accumulation.
+#### Resume text
+
+Designed comparative simulation benchmarks with progressively harder cold starts, outliers, irregular sampling, drift, regime shifts, and long data gaps. Benchmarked estimator performance on synthetic, staged, and prospective datasets, progressing from 5-participant internal testing to a 10-recruit characterization study and a 3-month, 30-patient pilot while examining robustness and long-horizon error accumulation.
+
+#### Evidence
+
+Kevin, November 18, 2026: designed head-to-head simulation comparisons of candidate estimators, introducing increasingly difficult conditions to evaluate their relative performance and select the strongest approach. Scenarios included cold starts, outliers, irregular sampling, drift, and long data gaps.
+
+#### Boundaries
+
+Distinguish comparative simulation experiments from staged and prospective evaluation. Do not imply that every candidate estimator underwent every study, that every stress condition was observed prospectively, or that the pilot established clinical fall-prediction accuracy.
 
 ### POD-03: Adaptive fall-risk monitoring
 
@@ -357,7 +374,17 @@ Kevin, October 22, 2026: This integration-validation work primarily supported ad
 
 ### CVB-01: Technical leadership and mentorship
 
+#### Resume text
+
 Led scientific direction, reviewed modeling and validation decisions, mentored data scientists and ML contributors, and translated ambiguous project goals into concrete technical plans, evaluation criteria, and deployment constraints.
+
+#### Evidence
+
+Kevin, November 18, 2026: Director and Associate Director responsibilities centered on hands-on scientific research, technical direction, and a limited people-management component. Personally developed models, code, experiments, and validation procedures for much of the work represented in the bank. Some projects were closely co-developed with a direct report through frequent joint experimentation, implementation, and exchange of results.
+
+#### Boundaries
+
+This company-wide clarification does not override project-specific attribution. Preserve explicit cases where Kevin supplied research direction and a direct report performed the analysis, including CVB-24. Do not convert collaborative or delegated work into sole authorship.
 
 ### CVB-02: Program leadership
 
@@ -405,19 +432,25 @@ Used a weakly supervised walk-detection framework to restrict disease inference 
 
 #### Resume text
 
-Built Conv1D-LSTM models fusing triaxial accelerometer and gyroscope signals for Rett stereotypy detection in a wearable-device comparison spanning Shimmer IMUs, Apple Watch, Oura Ring, and Fitbit; guided IMU sampling-rate selection using movement bandwidth, Nyquist criteria, and instrument-noise considerations, then confirmed the lower-rate choice through 25-400 Hz ablations.
+Built Conv1D-LSTM models fusing triaxial accelerometer and gyroscope signals for Rett stereotypy detection in a wearable-device comparison spanning Shimmer IMUs, Apple Watch, Oura Ring, and Fitbit; guided IMU sampling-rate selection using movement bandwidth, Nyquist criteria, and instrument-noise considerations, then confirmed the lower-rate choice through 12.5-400 Hz ablations.
 
 #### Variant: sensor-fusion
 
-Built Conv1D-LSTM models combining triaxial accelerometer and gyroscope signals for Rett stereotypy detection, with early experiments also incorporating triaxial magnetometer measurements; guided IMU sampling-rate selection using movement bandwidth, Nyquist criteria, and instrument-noise considerations, then confirmed the lower-rate choice through 25-400 Hz ablations.
+Built Conv1D-LSTM models combining triaxial accelerometer and gyroscope signals for Rett stereotypy detection, with early experiments also incorporating triaxial magnetometer measurements; guided IMU sampling-rate selection using movement bandwidth, Nyquist criteria, and instrument-noise considerations, then confirmed the lower-rate choice through 12.5-400 Hz ablations.
 
 #### Evidence
 
 Kevin, October 23, 2026: gesture/activity-recognition work jointly modeled at least triaxial accelerometer and gyroscope measurements; early gesture experiments also included a triaxial magnetometer. This is learned multisensor fusion for classification, not merely collection of different modalities or comparison of devices.
 
+Kevin, November 18, 2026: wearable and sleep-sensor streams ranged from one sample per minute through 400 Hz across controlled laboratory studies and free-living home recordings. Tasks included action/gesture classification and development of daily or weekly indices across multiple disease/disorder projects. In the sampling-rate ablation, performance improved from 400 to 200, 200 to 100, and 100 to 50 Hz, improved slightly from 50 to 25 Hz, and worsened from 25 to 12.5 Hz. This supports 25 Hz as the experimentally selected rate rather than the lowest rate tested.
+
+
 #### Boundaries
 
 The device list describes the comparison study; it does not imply every device supplied identical sensor channels, simultaneous cross-device fusion, or a magnetometer in every final model. Do not infer attitude/orientation estimation, a particular concatenation layer, or Kalman/complementary-filter implementation. Clinical annotations and caregiver notes establish supervision/context unless explicitly used as inference inputs.
+
+Distinguish the broader one-sample-per-minute through 400 Hz experience from the specific 12.5-400 Hz ablation. Do not imply that every sensor, device, or project covered the full range. Distinguish low-rate device outputs from higher-rate sensor waveforms where applicable; do not infer which streams were raw measurements versus derived outputs without project-specific evidence.
+
 
 #### Selection
 
@@ -591,6 +624,10 @@ Improved an inherited consultant-developed churn model from approximately 0.64 t
 
 Improved an inherited consultant-developed churn model from approximately 0.64 to 0.77 AUROC. Reproduced the scikit-learn logistic-regression baseline in TensorFlow and verified numerical agreement, then explored network depth, constant and varying layer widths, activation functions, weight initialization, dropout, batch normalization, and Gaussian-noise regularization alongside feature engineering and input transformations.
 
+#### Variant: forecasting
+
+Developed neural-network models predicting individual subscriber churn over an approximately 28-day horizon; reproduced an inherited logistic-regression baseline in TensorFlow, then explored feature transformations, network architectures, and regularization. Also aggregated individual-level predictions to characterize expected population-level churn.
+
 #### Evidence
 
 Kevin, November 4, 2026: strongly recalls an initial logistic-regression AUROC near 0.64 and confirms the sequence of new features, transformations, hidden layers (including dropout/batch normalization experiments), and Gaussian-noise injection. Viewing-speed and acceleration features used first and second differences. The earlier bank endpoint of 0.73 was a remembered estimate, superseded by the historical presentation reporting approximately 0.77.
@@ -603,13 +640,21 @@ Historical sources: 2017-04-28_Improving-the-Churn-Model.pptx; 2017-03-12_Audibl
 
 Kevin also recalls both held-out-customer testing (customers absent from training/validation) and out-of-time testing (future observations from customers represented in training/validation). The surviving code includes random row splits; it does not reconstruct these final evaluation sets or attach a particular score to either test.
 
+Kevin, November 18, 2026: recalls predicting subscriber churn over the next approximately 28 days, with predictions produced daily. Predictions were considered at the individual level and aggregated to understand expected population-level churn.
+
+
 #### Boundaries
 
 Do not present 0.64 to 0.77 as a controlled comparison on one fixed dataset/test set. Do not attribute all improvement to moving from logistic regression to a neural network. Remove the former claim that noise supplied approximately half the gain: its numerical contribution is uncertain. Preserve the independently conceived noise experiment without implying invention of Gaussian regularization generally. No realized retention/revenue uplift, final-model production adoption, or leakage-free end-to-end evaluation follows from these archives alone.
 
+Treat the 28-day horizon as Kevin’s approximate recollection. Aggregating individual predictions does not establish a separately trained population forecasting model. Future-event churn prediction does not by itself establish autoregressive or sequence-to-sequence forecasting experience.
+
+
 #### Selection
 
 Use for applied model development and experimentation. WWE-13 supplies distinct evaluation/targeting judgment; do not repeat the entire modeling story in both. Use the overall approximate baseline-to-endpoint improvement with the implementation and numerical-agreement work when space permits; shorten to the endpoint for compact versions. Preserve dataset/version context in evidence notes and do not assign numerical gains to individual steps.
+
+Use the forecasting variant when the prediction target and horizon are more relevant than the detailed architecture experiments or AUROC development history.
 
 ### WWE-05: Transfer learning and fine-tuning for computer vision
 
@@ -807,7 +852,29 @@ Analyzed ground magnetometer observations by disentangling overlapping effects f
 
 ### CSTR-04: Multi-instrument space weather reconstruction
 
+#### Resume text
+
 Reconstructed and animated heliospheric event timelines as dynamic global visualizations of space weather propagation across a distributed instrument chain spanning the Sun to the heliosheath, integrating observations from SDO, ACE, approximately 180 INTERMAGNET magnetometers, the Antarctic AGO network, DMSP satellites, the Van Allen Probes, and Voyager 2.
+
+#### Evidence
+
+Kevin, November 18, 2026: supplied the following instrument and data-product experience. Cadences describe datasets used or recalled, not necessarily each instrument’s native sampling rate:
+
+- Antarctic Geophysical Observatories: primarily triaxial magnetometers at 10 Hz and 1 Hz; began work with riometer data before departure.
+- INTERMAGNET: globally distributed triaxial magnetometer data at 1-second and 1-minute cadences.
+- ACE: interplanetary magnetic-field data at cadences including 1 second, 16 seconds, 4 minutes, and 1 hour; solar-wind speed and density at 64 seconds, 128 seconds, 1 hour, and 1 day; composition products at approximately 12-minute and hourly cadences.
+- DMSP: energy flux, auroral-boundary identification, Hall/Pedersen conductances, magnetic perturbations, field-aligned current density, ion drift/velocity, and ion density; approximately 1-second products, with faster raw data in some cases.
+- Voyager: magnetometer and plasma density/speed data.
+- Solar imagery: used primarily to corroborate solar-wind events, including identifying coronal holes, rather than as a principal time-series modeling modality.
+- Van Allen Probes: primarily RBSPICE data.
+
+#### Boundaries
+
+This inventory includes raw measurements, derived products, and contextual observations; do not present all items as directly measured channels or equivalent modeling experience. Riometer work was preliminary. Do not infer ownership of instrument hardware, onboard processing, or every mission’s data pipeline.
+
+#### Selection
+
+Use selected instruments, channels, and cadences when a role asks about physical sensing, telemetry, sampling rates, or distributed observations. Avoid reproducing the entire inventory in a standard resume.
 
 ### CSTR-05: Scientific collaboration
 
@@ -817,9 +884,19 @@ Contributing member of the NASA RBSPICE instrument team on the Van Allen Probes 
 
 Translated analytical models of granular fluid dynamics into numerical simulations and visualizations, including parameterized Poincare map analyses of chaotic dynamical systems, contributing to four peer-reviewed publications from 2011-2014.
 
-### CSTR-07: Solar-wind forecasting and inverse nowcasting
+### CSTR-07: Polar-cap forecasting and solar-wind nowcasting
 
-Developed dynamic lagged-correlation analyses linking deep polar-cap ground-sensor power to upstream solar-wind magnetic-field fluctuations, supporting an inverse remote-sensing approach for nowcasting near-Earth solar-wind state parameters.
+#### Resume text
+
+Used upstream ACE solar-wind measurements to forecast polar-cap magnetic activity with roughly an hour of lead time varying with solar-wind speed; developed time-frequency and dynamic lagged-correlation analyses linking upstream magnetic-field fluctuations and deep polar-cap ground-sensor power, also supporting inverse nowcasting of near-Earth solar-wind conditions.
+
+#### Evidence
+
+Kevin, November 18, 2026: described the dissertation’s forward application as predicting polar-cap magnetic activity from upstream ACE measurements, with approximately hour-ahead lead time determined dynamically by solar-wind speed. The inverse application used polar-cap ground observations to remotely monitor near-Earth solar-wind conditions.
+
+#### Boundaries
+
+The forward prediction target was polar-cap magnetic activity, not the solar wind itself. Lead time was speed-dependent rather than a fixed one-hour horizon. Do not invent a forecasting architecture, quantitative accuracy, or operational deployment. Do not imply that every solar-wind variable was recoverable through the inverse approach.
 
 ### INT-01: JPL trajectory optimization and design
 
@@ -861,7 +938,21 @@ Python, PyTorch, TensorFlow/Keras, OpenCV, HuggingFace, scikit-learn, SciPy, Num
 
 ### TRAIN-01: Deep Learning Nanodegree
 
+#### Resume text
+
 Udacity Deep Learning Nanodegree, 2017.
+
+#### Variant: rl-coursework
+
+Udacity Deep Learning Nanodegree, 2017, including reinforcement-learning coursework; supplemented by subsequent RL refresher courses.
+
+#### Evidence
+
+Kevin, November 18, 2026: completed reinforcement-learning coursework through the Deep Learning Nanodegree and smaller refresher courses over subsequent years.
+
+#### Boundaries
+
+Coursework establishes educational exposure, not production RL deployment or proficiency with a specific production-grade RL framework.
 
 ### TRAIN-02: Intel IoT Edge AI Scholarship
 
@@ -874,6 +965,24 @@ Building with the Claude API.
 ### TRAIN-04: Tableau 9 Essential Training
 
 Tableau 9 Essential Training.
+
+### TRAIN-05: Retrieval-augmented generation guided exercises
+
+#### Resume text
+
+Introductory retrieval-augmented generation study through guided videos and hands-on experimentation with demonstrated code.
+
+#### Evidence
+
+Kevin, November 18, 2026: followed RAG instructional videos and tinkered with the code demonstrated on screen. No specific framework, vector database, independent application, evaluation result, or deployment was established.
+
+#### Boundaries
+
+Tutorial-based exposure only. Do not describe this as a certification, completed professional project, production RAG experience, or established vector-database expertise.
+
+#### Selection
+
+Usually omit. Use only when an application specifically asks about introductory RAG familiarity or related learning.
 
 ### PUB-01: Sensors 2022 Parkinson's disease wearable monitoring
 
