@@ -378,11 +378,19 @@ Kevin, October 22, 2026: This integration-validation work primarily supported ad
 
 Led scientific direction, reviewed modeling and validation decisions, mentored data scientists and ML contributors, and translated ambiguous project goals into concrete technical plans, evaluation criteria, and deployment constraints.
 
+#### Variant: cross-organizational leadership
+
+Managed the relationship between CVB researchers and Cohen Veterans Network (CVN) clinicians, navigating competing scientific and clinical priorities and reconciling differences in research scope and practical clinical needs.
+
 #### Evidence
 
 Kevin, November 18, 2026: Director and Associate Director responsibilities centered on hands-on scientific research, technical direction, and a limited people-management component. Personally developed models, code, experiments, and validation procedures for much of the work represented in the bank. Some projects were closely co-developed with a direct report through frequent joint experimentation, implementation, and exchange of results.
 
+Kevin, December 14, 2026: described responsibility for managing the relationship between CVB (researchers) and CVN (clinicians). Research ideas that excited CVB scientists did not always address clinicians' practical needs, and some clinician requests fell outside CVB's bioscience-focused mission. Kevin helped navigate these competing priorities.
+
 #### Boundaries
+
+The CVB-CVN relationship supports cross-organizational, clinician-facing stakeholder management, not necessarily commercial customer/account ownership. Specific resolutions, delivered initiatives, and dates within Kevin's CVB title progression have not been established. Use grouped CVB placement or confirm the title period before assigning the variant to a specific title.
 
 This company-wide clarification does not override project-specific attribution. Preserve explicit cases where Kevin supplied research direction and a direct report performed the analysis, including CVB-24. Do not convert collaborative or delegated work into sole authorship.
 
@@ -464,9 +472,41 @@ Use the default for device comparisons plus multimodal IMU modeling. Use the sen
 
 Adapted an end-to-end Conv1D-LSTM architecture from wearable gesture recognition to ECG sleep-apnea detection, then validated the approach through ablation studies that progressively replaced a classical signal-processing, handcrafted-feature, and SVM pipeline with learned representations; the TensorFlow/Keras framework was later ported to PyTorch and adapted to Parkinson's disease monitoring.
 
+#### Variant: signal representation and ablations
+
+Adapted Conv1D-LSTM architectures from wearable gesture recognition to ECG-based sleep apnea detection, using systematic ablations to compare conventional signal-processing and handcrafted-feature pipelines with learned representations; direct waveform modeling with progressive convolutional downsampling outperformed spectral-input alternatives for apnea detection.
+
+#### Evidence
+
+Kevin, December 17, 2026: the ECG apnea work compared spectral representations with direct waveform input, ultimately finding the latter superior. His working hypothesis was that successive Conv1D layers could jointly learn how to represent the signal at progressively coarser temporal scales and what information to preserve before downsampling, rather than imposing an upfront spectral representation. This rationale also informed gesture-recognition work.
+
+#### Boundaries
+
+Distinguish the empirical comparison in the apnea project from Kevin's mechanistic hypothesis about why the learned representation worked better. Do not infer that raw waveforms universally outperform spectral features, that the network learned the stride schedule itself or guaranteed anti-aliasing, or that any particular improvement magnitude was established. Preserve the shared/direct-report implementation attribution documented in CVB-20.
+
+#### Selection
+
+Use the signal-representation variant when learned temporal representations, empirical architecture selection, or DSP-versus-DL trade-offs are central. The default also captures cross-project architecture reuse and framework migration. Usually select one variant or CVB-20, not multiple overlapping versions.
+
 ### CVB-11: Cross-domain representation learning
 
 Explored DRCN-style reconstruction/classification networks, variational autoencoder architectures, transfer learning, and unsupervised domain adaptation for wearable physiological time series, using TensorFlow/Keras and PyTorch prototypes with shared representations and pseudolabel concepts to adapt general activity models toward new sensors, subjects, and clinical datasets.
+
+#### Variant: asymmetric cross-domain generalization
+
+Investigated transfer learning and domain adaptation across computer vision and accelerometer-based activity-recognition datasets, benchmarking asymmetric transfer from richer source domains to constrained targets, including SVHN to MNIST and free-living to laboratory activity recognition.
+
+#### Evidence
+
+Kevin, December 17, 2026: described beginning with computer vision benchmarks to compare transfer learning and domain adaptation approaches before applying them to wearable human activity recognition. Transfer from SVHN to MNIST was comparatively successful, whereas the reverse was substantially less successful. Similarly, models transferred more readily from datasets containing a wider repertoire of activities or free-living recordings to constrained laboratory datasets with fewer activities (e.g., walking, standing, sitting, lying) than in the reverse direction. Kevin's working explanation was that richer source domains cover a broader range of task-relevant patterns and variability, rather than merely containing noisier or more difficult data. PUB-13 records the related unpublished working paper.
+
+#### Boundaries
+
+The observed asymmetry is specific to the reported experiments, not a universal law of domain adaptation. Do not invent performance metrics, exact dataset splits, adaptation objectives used for individual benchmarks, or implementation attribution for specific experiments. Do not infer that all listed architectures were used in every benchmark or that these prototypes constituted production domain adaptation or foundation-model training.
+
+#### Selection
+
+Prefer the default when named methods, frameworks, or patient/sensor adaptation are important. Use the variant when cross-domain benchmarking and asymmetric generalization are the central evidence. Avoid duplicating the same work in multiple bullets.
 
 ### CVB-12: Weakly supervised learning
 
@@ -533,6 +573,10 @@ Use for scientific feasibility judgment, literature synthesis, stakeholder-facin
 ### CVB-20: Biosignal ablation leadership variant
 
 Conceived and mapped systematic ablation experiments demonstrating that end-to-end deep learning architectures outperformed handcrafted feature-engineering pipelines across biosignal domains, delegated most model implementation to a direct report, and personally contributed the final, best-performing architecture.
+
+#### Evidence and selection
+
+See CVB-10 for the December 17, 2026 clarification on spectral versus raw-waveform comparisons, the rationale for learned multiscale representations, and the limits of the empirical finding. Retain this variant's explicit delegation and personal contribution attribution. Prefer CVB-20 when experiment design and team direction are the focus, and CVB-10 when architecture and modeling decisions are the focus.
 
 ### CVB-21: SensorNet reusable biosignal modeling package
 
