@@ -445,12 +445,16 @@ Kevin, October 23, 2026: gesture/activity-recognition work jointly modeled at le
 Kevin, November 18, 2026: wearable and sleep-sensor streams ranged from one sample per minute through 400 Hz across controlled laboratory studies and free-living home recordings. Tasks included action/gesture classification and development of daily or weekly indices across multiple disease/disorder projects. In the sampling-rate ablation, performance improved from 400 to 200, 200 to 100, and 100 to 50 Hz, improved slightly from 50 to 25 Hz, and worsened from 25 to 12.5 Hz. This supports 25 Hz as the experimentally selected rate rather than the lowest rate tested.
 
 
+Kevin, November 23, 2026: performed extensive hyperparameter tuning of the Conv1D-LSTM models. The sampling-rate ablation used two architectural lineages: one kept kernel sizes and the number of layers fixed across sampling rates; the other resized kernels to maintain the same temporal duration at each layer and the same temporal resolution entering the LSTM. This design examined sampling-rate effects under both fixed architectural settings and matched temporal coverage.
+
 #### Boundaries
 
 The device list describes the comparison study; it does not imply every device supplied identical sensor channels, simultaneous cross-device fusion, or a magnetometer in every final model. Do not infer attitude/orientation estimation, a particular concatenation layer, or Kalman/complementary-filter implementation. Clinical annotations and caregiver notes establish supervision/context unless explicitly used as inference inputs.
 
 Distinguish the broader one-sample-per-minute through 400 Hz experience from the specific 12.5-400 Hz ablation. Do not imply that every sensor, device, or project covered the full range. Distinguish low-rate device outputs from higher-rate sensor waveforms where applicable; do not infer which streams were raw measurements versus derived outputs without project-specific evidence.
 
+
+The two-lineage design does not by itself establish identical performance trends in both lineages, exhaustive hyperparameter search, or a particular tuning algorithm. Do not invent parameter ranges, trial counts, or per-lineage results.
 
 #### Selection
 
